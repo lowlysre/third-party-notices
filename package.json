@@ -49,8 +49,8 @@
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.10",
-    "@types/node": "24.19.4",
-    "semantic-release": "26.0.1",
+    "@types/node": "24.19.5",
+    "semantic-release": "26.0.2",
     "typescript": "7.0.2"
   }
 }
