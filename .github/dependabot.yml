@@ -5,13 +5,13 @@ multi-ecosystem-groups:
     schedule:
       interval: weekly
   major:
+    # Each ecosystem is listed twice below, once per group. Dependabot rejects
+    # duplicate ecosystem/directory/target-branch combinations, so naming the
+    # branch here makes the major entries distinct.
+    target-branch: main
     schedule:
       interval: weekly
 
-# Each ecosystem is listed twice, once per group. Dependabot rejects duplicate
-# ecosystem/directory/target-branch combinations, so the major entries set
-# target-branch explicitly to make theirs distinct.
-# https://github.com/dependabot/dependabot-core/issues/1778#issuecomment-1988140219
 updates:
   - package-ecosystem: github-actions
     directory: /
@@ -35,7 +35,6 @@ updates:
 
   - package-ecosystem: github-actions
     directory: /
-    target-branch: main
     multi-ecosystem-group: major
     patterns: ["*"]
     cooldown:
@@ -47,7 +46,6 @@ updates:
 
   - package-ecosystem: npm
     directory: /
-    target-branch: main
     multi-ecosystem-group: major
     patterns: ["*"]
     cooldown:
