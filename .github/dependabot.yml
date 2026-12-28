@@ -4,6 +4,8 @@ multi-ecosystem-groups:
   minor-patch:
     schedule:
       interval: weekly
+    commit-message:
+      prefix: "build(deps)"
   major:
     # Each ecosystem is listed twice below, once per group. Dependabot rejects
     # duplicate ecosystem/directory/target-branch combinations, so naming the
@@ -11,6 +13,8 @@ multi-ecosystem-groups:
     target-branch: main
     schedule:
       interval: weekly
+    commit-message:
+      prefix: "build(deps)"
 
 updates:
   - package-ecosystem: github-actions
