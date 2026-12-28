@@ -48,9 +48,9 @@
     "pack:check": "node .github/scripts/pack-check.mjs"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.10",
+    "@biomejs/biome": "2.6.11",
     "@types/node": "24.19.5",
     "semantic-release": "26.0.2",
-    "typescript": "7.0.2"
+    "typescript": "7.1.2"
   }
 }

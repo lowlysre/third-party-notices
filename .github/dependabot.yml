@@ -1,23 +1,56 @@
 version: 2
+
+multi-ecosystem-groups:
+  minor-patch:
+    schedule:
+      interval: weekly
+  major:
+    # Each ecosystem is listed twice below, once per group. Dependabot rejects
+    # duplicate ecosystem/directory/target-branch combinations, so naming the
+    # branch here makes the major entries distinct.
+    target-branch: main
+    schedule:
+      interval: weekly
+
 updates:
   - package-ecosystem: github-actions
     directory: /
-    schedule:
-      interval: weekly
+    multi-ecosystem-group: minor-patch
+    patterns: ["*"]
     cooldown:
       default-days: 7
-    groups:
-      actions-minor-patch:
-        patterns: ["*"]
-        update-types: ["minor", "patch"]
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: npm
     directory: /
-    schedule:
-      interval: weekly
+    multi-ecosystem-group: minor-patch
+    patterns: ["*"]
     cooldown:
       default-days: 7
-    groups:
-      npm-minor-patch:
-        patterns: ["*"]
-        update-types: ["minor", "patch"]
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+
+  - package-ecosystem: github-actions
+    directory: /
+    multi-ecosystem-group: major
+    patterns: ["*"]
+    cooldown:
+      default-days: 7
+    ignore:
+      - dependency-name: "*"
+        update-types:
+          ["version-update:semver-minor", "version-update:semver-patch"]
+
+  - package-ecosystem: npm
+    directory: /
+    multi-ecosystem-group: major
+    patterns: ["*"]
+    cooldown:
+      default-days: 7
+    ignore:
+      - dependency-name: "*"
+        update-types:
+          ["version-update:semver-minor", "version-update:semver-patch"]
